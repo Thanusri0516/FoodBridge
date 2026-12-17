@@ -20,6 +20,7 @@ export async function connectMongo(uri = process.env.MONGODB_URI) {
   if (uri) {
     await mongoose.connect(uri);
     await ensureIndexes();
+    console.log('[mongo] Connected to configured MONGODB_URI');
     return mongoose.connection;
   }
 
